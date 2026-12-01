@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #f2f2f7;
+  --surface: #ffffff;
+  --surface-elevated: #e5e5ea;
+  --glass: rgb(255, 255, 255, 0);
+  --glass-active: rgba(0, 0, 0, 0.08);
+
+  --label: #000000;
+  --label-secondary: rgba(60, 60, 67, 0.65);
+  --label-tertiary: rgba(60, 60, 67, 0.3);
+
+  --accent: #007aff;
+  --accent-hover: #0056b3;
+  --separator: rgba(60, 60, 67, 0.18);
+}
+
+.dark {
+  --bg-base: #000000;
+  --surface: #1c1c1e;
+  --surface-elevated: #2c2c2e;
+  --glass: rgba(38, 38, 40, 0);
+  --glass-active: rgba(255, 255, 255, 0.16);
+
+  --label: #ffffff;
+  --label-secondary: rgba(235, 235, 245, 0.65);
+  --label-tertiary: rgba(235, 235, 245, 0.3);
+
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --separator: rgba(255, 255, 255, 0.15);
+}
+
+@theme {
+  --color-bg-base: var(--bg-base);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-glass: var(--glass);
+  --color-glass-active: var(--glass-active);
+
+  --color-label: var(--label);
+  --color-label-secondary: var(--label-secondary);
+  --color-label-tertiary: var(--label-tertiary);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-separator: var(--separator);
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-section: 5rem;
+  --spacing-container: 68rem;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-pill: 25px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-base);
+  color: var(--color-label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Hide Google Translate Banner & Tooltip */
+.skiptranslate iframe,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+
+/* Progressive Blur Top & Bottom (iOS / HyperOS Edge Blur) */
+.progressive-blur-top {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.progressive-blur-bottom {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 35%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
