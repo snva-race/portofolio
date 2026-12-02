@@ -21,7 +21,13 @@ export default function App() {
 
         <main className="w-full">
           <HomeScreen />
-          <AboutScreen />
+          <AboutScreen
+            previews={{
+              skills: <SkillsScreen isPreview />,
+              projects: <ProjectsScreen isPreview />,
+              experience: <ExperienceScreen isPreview />,
+            }}
+          />
           <SkillsScreen />
           <ProjectsScreen />
           <ExperienceScreen />

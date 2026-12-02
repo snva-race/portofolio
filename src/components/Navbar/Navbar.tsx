@@ -174,8 +174,8 @@ export default function Navbar() {
                     translate="no"
                     className={`${navbarStyles.pillBase} ${navbarStyles.brandPill} notranslate`}
                 >
-                    <span className={navbarStyles.brandMonogram}>T</span>
-                    <span className={navbarStyles.brandName}>Tiyo</span>
+                    
+                    <span className={navbarStyles.brandName}>Tyo</span>
                 </a>
 
                 <nav translate="no" className={`${navbarStyles.pillBase} ${navbarStyles.navPill} notranslate`}>
@@ -228,7 +228,7 @@ export default function Navbar() {
                     translate="no"
                     className={`${navbarStyles.mobileBrandPill} notranslate`}
                 >
-                    <span className={navbarStyles.brandMonogram}>T</span>
+                    <span className={navbarStyles.brandName}>Tyo</span>
                 </a>
 
                 <div translate="no" className={`${navbarStyles.mobileSectionPill} notranslate`}>
