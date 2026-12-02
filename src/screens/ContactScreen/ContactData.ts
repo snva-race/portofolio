@@ -1,5 +1,5 @@
 export interface ContactChannel {
-  id: 'email' | 'github';
+  id: 'email' | 'github' | 'linkedin';
   label: string;
   value: string;
   href: string;
@@ -39,6 +39,12 @@ export const CONTACT_DATA: Record<'id' | 'en', ContactContent> = {
         value: 'github.com/snva-race',
         href: 'https://github.com/snva-race',
       },
+      {
+        id: 'linkedin',
+        label: 'LinkedIn',
+        value: 'Akhmad Dwi Prasetyo',
+        href: 'https://www.linkedin.com/in/akhmad-dwi-prasetyo-undefined-a6b263453',
+      },
     ],
     footerText: '© 2026 Akhmad Dwi Prasetyo.',
     backToTopLabel: 'Kembali ke atas',
@@ -63,6 +69,12 @@ export const CONTACT_DATA: Record<'id' | 'en', ContactContent> = {
         label: 'GitHub',
         value: 'github.com/snva-race',
         href: 'https://github.com/snva-race',
+      },
+      {
+        id: 'linkedin',
+        label: 'LinkedIn',
+        value: 'Akhmad Dwi Prasetyo',
+        href: 'https://www.linkedin.com/in/akhmad-dwi-prasetyo-undefined-a6b263453',
       },
     ],
     footerText: '© 2026 Akhmad Dwi Prasetyo.',

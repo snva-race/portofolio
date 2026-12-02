@@ -9,13 +9,13 @@ export const contactStyles = {
   sectionTitle: 'text-2xl sm:text-3xl font-semibold tracking-tight text-[#2B59FF]',
   sectionSubtitle: `text-base sm:text-[17px] leading-relaxed ${colors.text.secondary}`,
 
-  // Grid 2 Kolom Sejajar untuk Saluran Kontak
-  channelGrid: 'grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5',
+  // Grid 3 Kolom Sejajar untuk Email, GitHub & LinkedIn
+  channelGrid: 'grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5',
   channelCard: `flex items-center justify-between gap-4 p-5 sm:p-6 ${colors.bg.glass} backdrop-blur-md ${colors.border.hairline} ${radius.bento} transition-colors duration-200 hover:border-[#2B59FF]/45`,
-  channelLeft: 'flex items-center gap-4 min-w-0',
+  channelLeft: 'flex items-center gap-3.5 min-w-0',
   channelMeta: 'flex flex-col min-w-0',
   channelLabel: `text-xs font-medium ${colors.text.secondary}`,
-  channelValue: `text-sm sm:text-base font-semibold truncate ${colors.text.primary}`,
+  channelValue: `text-sm sm:text-[15px] font-semibold truncate ${colors.text.primary}`,
 
   actionPill: `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${colors.bg.glassActive} ${colors.text.primary} hover:bg-[#2B59FF] hover:text-white transition-colors shrink-0 cursor-pointer`,
 

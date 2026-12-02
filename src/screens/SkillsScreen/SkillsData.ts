@@ -1,11 +1,12 @@
-export type SkillCategory = 'all' | 'network-server' | 'hardware-dev';
+export type SkillCategory = 'all' | 'network' | 'hardware-web';
 
 export interface SkillItem {
-  id: string;
-  name: string;
+  id: 'linux' | 'mikrotik' | 'ftth' | 'iot-esp8266' | 'git';
   category: Exclude<SkillCategory, 'all'>;
+  name: string;
   levelLabel: string;
   percentage: number;
+  description: string;
 }
 
 export interface SkillsContent {
@@ -20,94 +21,116 @@ export interface SkillsContent {
 
 export const SKILLS_DATA: Record<'id' | 'en', SkillsContent> = {
   id: {
-    title: 'Keahlian & Perangkat',
-    subtitle: 'Kompetensi teknis dalam administrasi jaringan, server, kelistrikan dasar, dan pengembangan web.',
+    title: 'Keahlian & Tools',
+    subtitle:
+      'Kompetensi teknis utama dalam administrasi jaringan, server, kelistrikan perangkat keras, serta deployment web.',
     filters: [
       { id: 'all', label: 'Semua' },
-      { id: 'network-server', label: 'Jaringan & Server' },
-      { id: 'hardware-dev', label: 'Perangkat Keras & Web' },
+      { id: 'network', label: 'Jaringan & Server' },
+      { id: 'hardware-web', label: 'Hardware & Web' },
     ],
     items: [
       {
-        id: 'linux-server',
+        id: 'linux',
+        category: 'network',
         name: 'Linux Server (Ubuntu / Debian / Nginx)',
-        category: 'network-server',
         levelLabel: 'Menengah',
         percentage: 80,
+        description:
+          'Konfigurasi web server, manajemen hak akses berbasis CLI, serta dasar pengerasan keamanan sistem.',
       },
       {
         id: 'mikrotik',
-        name: 'MikroTik RouterOS (Routing, VLAN, Firewall)',
-        category: 'network-server',
-        levelLabel: 'Menengah',
-        percentage: 80,
-      },
-      {
-        id: 'cisco-subnetting',
-        name: 'Cisco Packet Tracer & Subnetting',
-        category: 'network-server',
-        levelLabel: 'Mahir',
-        percentage: 90,
-      },
-      {
-        id: 'electrical-hardware',
-        name: 'Kelistrikan & Troubleshooting Perangkat Keras',
-        category: 'hardware-dev',
-        levelLabel: 'Menengah',
-        percentage: 85,
-      },
-      {
-        id: 'git-web',
-        name: 'Git, GitHub & Deployment Web Dasar',
-        category: 'hardware-dev',
+        category: 'network',
+        name: 'MikroTik (Winbox / CLI)',
         levelLabel: 'Menengah',
         percentage: 75,
+        description:
+          'Konfigurasi dasar router, firewall filter, NAT, manajemen bandwidth, dan layanan hotspot.',
+      },
+      {
+        id: 'ftth',
+        category: 'network',
+        name: 'Maintenance & Instalasi FTTH',
+        levelLabel: 'Menengah',
+        percentage: 80,
+        description:
+          'Penarikan kabel dropcore dari ODP ke pelanggan, penyambungan kabel fiber optik, serta pengukuran redaman menggunakan OPM dan OTDR.',
+      },
+      {
+        id: 'iot-esp8266',
+        category: 'hardware-web',
+        name: 'Kelistrikan dan IoT Berbasis ESP8266',
+        levelLabel: 'Menengah',
+        percentage: 80,
+        description:
+          'Perakitan mikrokontroler ESP8266 dengan modul relay, pemrograman logika kontrol pada Arduino IDE, dan integrasi kendali jarak jauh via Wi-Fi.',
+      },
+      {
+        id: 'git',
+        category: 'hardware-web',
+        name: 'Git & Vercel Deployment',
+        levelLabel: 'Dasar - Menengah',
+        percentage: 70,
+        description:
+          'Pengelolaan repositori kode sumber, pelacakan riwayat perubahan, serta deployment aplikasi web statis.',
       },
     ],
   },
   en: {
     title: 'Skills & Tools',
-    subtitle: 'Core technical competencies in network administration, servers, electrical hardware, and web deployment.',
+    subtitle:
+      'Core technical competencies in network administration, servers, electrical hardware, and web deployment.',
     filters: [
       { id: 'all', label: 'All' },
-      { id: 'network-server', label: 'Network & Server' },
-      { id: 'hardware-dev', label: 'Hardware & Web' },
+      { id: 'network', label: 'Network & Server' },
+      { id: 'hardware-web', label: 'Hardware & Web' },
     ],
     items: [
       {
-        id: 'linux-server',
+        id: 'linux',
+        category: 'network',
         name: 'Linux Server (Ubuntu / Debian / Nginx)',
-        category: 'network-server',
         levelLabel: 'Intermediate',
         percentage: 80,
+        description:
+          'Web server setup, CLI-based permission management, and system hardening fundamentals.',
       },
       {
         id: 'mikrotik',
-        name: 'MikroTik RouterOS (Routing, VLAN, Firewall)',
-        category: 'network-server',
-        levelLabel: 'Intermediate',
-        percentage: 80,
-      },
-      {
-        id: 'cisco-subnetting',
-        name: 'Cisco Packet Tracer & Subnetting',
-        category: 'network-server',
-        levelLabel: 'Advanced',
-        percentage: 90,
-      },
-      {
-        id: 'electrical-hardware',
-        name: 'Electrical & Hardware Troubleshooting',
-        category: 'hardware-dev',
-        levelLabel: 'Intermediate',
-        percentage: 85,
-      },
-      {
-        id: 'git-web',
-        name: 'Git, GitHub & Basic Web Deployment',
-        category: 'hardware-dev',
+        category: 'network',
+        name: 'MikroTik (Winbox / CLI)',
         levelLabel: 'Intermediate',
         percentage: 75,
+        description:
+          'Basic router setup, firewall rules, NAT, bandwidth management, and hotspot services.',
+      },
+      {
+        id: 'ftth',
+        category: 'network',
+        name: 'FTTH Maintenance & Installation',
+        levelLabel: 'Intermediate',
+        percentage: 80,
+        description:
+          'Subscriber dropcore routing from ODP to customer premises, fiber optic cable splicing, and attenuation testing with OPM and OTDR.',
+      },
+      {
+        id: 'iot-esp8266',
+        category: 'hardware-web',
+        name: 'ESP8266-Based Electrical & IoT',
+        levelLabel: 'Intermediate',
+        percentage: 80,
+        description:
+          'ESP8266 microcontroller and relay module wiring, control logic programming in Arduino IDE, and remote Wi-Fi switching integration.',
+      },
+      {
+        id: 'git',
+        category: 'hardware-web',
+        name: 'Git & Vercel Deployment',
+        levelLabel: 'Basic - Intermediate',
+        percentage: 70,
+        description:
+          'Source code repository management, version history tracking, and static web application deployment.',
       },
     ],
   },

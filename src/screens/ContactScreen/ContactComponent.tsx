@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { SiGmail, SiGithub } from 'react-icons/si';
-import { IoCopy, IoCheckmarkSharp, IoOpen } from 'react-icons/io5';
+import {
+  IoLogoLinkedin,
+  IoCopy,
+  IoCheckmarkSharp,
+  IoOpen,
+} from 'react-icons/io5';
 import { contactStyles } from './ContactStyle';
 import type { ContactChannel } from './ContactData';
 
@@ -22,13 +27,17 @@ export function ContactChannelCard({
   const renderBrandLogo = (id: ContactChannel['id']) => {
     switch (id) {
       case 'email':
-        return <SiGmail size={26} className="text-[#EA4335] shrink-0" />;
+        return <SiGmail size={25} className="text-[#EA4335] shrink-0" />;
       case 'github':
         return (
           <SiGithub
-            size={26}
+            size={25}
             className="text-[#181717] dark:text-white shrink-0"
           />
+        );
+      case 'linkedin':
+        return (
+          <IoLogoLinkedin size={27} className="text-[#0A66C2] shrink-0" />
         );
     }
   };
