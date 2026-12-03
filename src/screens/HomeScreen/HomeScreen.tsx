@@ -12,11 +12,6 @@ export default function HomeScreen() {
   const { lang } = useLanguage();
   const data = HOME_DATA[lang] ?? HOME_DATA.id;
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section id="home" className={homeStyles.section}>
       <div className={homeStyles.container}>
@@ -42,7 +37,7 @@ export default function HomeScreen() {
         <HeroBottomBar
           studentLabel={data.statusBadge}
           resumeLabel={data.resumeLabel}
-          onNavigateExperience={() => scrollTo('experience')}
+          documents={data.documents}
         />
       </div>
     </section>

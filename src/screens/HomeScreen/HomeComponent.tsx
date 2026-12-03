@@ -1,12 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   IoLogoGithub,
   IoLogoLinkedin,
   IoMailOutline,
   IoDocumentTextOutline,
+  IoDownloadOutline,
+  IoChevronUp,
 } from 'react-icons/io5';
 import { homeStyles } from './HomeStyle';
-import { HOME_SOCIALS } from './HomeData';
+import { HOME_SOCIALS, type HomeDocItem } from './HomeData';
 
 interface HeroIntroProps {
   greeting: string;
@@ -119,14 +121,31 @@ export function HeroRoleSwitcher({ rolePrefix, roles }: HeroRoleSwitcherProps) {
 interface HeroBottomBarProps {
   studentLabel: string;
   resumeLabel: string;
-  onNavigateExperience: () => void;
+  documents: HomeDocItem[];
 }
 
 export function HeroBottomBar({
   studentLabel,
   resumeLabel,
-  onNavigateExperience,
+  documents,
 }: HeroBottomBarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [menuOpen]);
+
   const renderIcon = (id: string) => {
     switch (id) {
       case 'linkedin':
@@ -159,12 +178,53 @@ export function HeroBottomBar({
         {studentLabel}
       </span>
 
-      <button onClick={onNavigateExperience} className={homeStyles.resumeLink}>
-        <span translate="no" className="notranslate">
-          {resumeLabel}
-        </span>
-        <IoDocumentTextOutline size={18} />
-      </button>
+      <div ref={dropdownRef} className={homeStyles.downloadWrap}>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          className={homeStyles.resumeLink}
+        >
+          <span translate="no" className="notranslate">
+            {resumeLabel}
+          </span>
+          <IoDocumentTextOutline size={18} />
+          <IoChevronUp
+            size={14}
+            className={`transition-transform duration-200 ${
+              menuOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {menuOpen && (
+          <div className={homeStyles.dropdownMenu}>
+            {documents.map((doc) => (
+              <a
+                key={doc.id}
+                href={doc.href}
+                download={doc.downloadName}
+                onClick={() => setMenuOpen(false)}
+                className={homeStyles.dropdownItem}
+              >
+                <div className={homeStyles.dropdownItemMeta}>
+                  <span className={homeStyles.dropdownItemTitle}>
+                    {doc.title}
+                  </span>
+                  <span className={homeStyles.dropdownItemSub}>
+                    {doc.subtitle}
+                  </span>
+                </div>
+
+                <IoDownloadOutline
+                  size={17}
+                  className="shrink-0 opacity-70 group-hover:text-[#FF7A1A] group-hover:opacity-100 transition-colors"
+                />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
